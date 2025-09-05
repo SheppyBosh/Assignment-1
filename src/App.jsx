@@ -6,6 +6,8 @@ import './App.css'
 function App() {
   const [query, setQuery] = useState('')
   const [posts, setPosts] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState()
  
 
   async function handleSearch(e) {
@@ -19,7 +21,7 @@ function App() {
       const data = await res.json()
       setPosts(data)
     } catch (err) {
-      setError()
+      setError('Could not load posts')
     } finally {
       setLoading(false)
     }
@@ -48,7 +50,9 @@ function App() {
         <button type="submit">Search</button>
       </form>
 
-     
+      {loading && <p>Loading...</p>}
+      {error}
+      
 
       {posts.length > 0 && (
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
